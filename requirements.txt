@@ -1,0 +1,5 @@
+# Investment Learning Toolkit — Python dependencies
+# Currently zero external dependencies (stdlib-only).
+# Add packages here if future features require them, e.g.:
+# requests>=2.31.0
+# pandas>=2.0.0

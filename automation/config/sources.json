@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "run_policy": {
+    "max_items_per_source": 10,
+    "request_timeout_seconds": 18,
+    "user_agent": "InvestmentLearningBot/0.1 (local personal education; no trading)"
+  },
+  "tiers": {
+    "T1_OFFICIAL_DATA": "政府统计、央行、财政、外汇等官方数据或政策源",
+    "T1_REGULATOR": "监管机构、交易所、自律组织或法定披露平台",
+    "T2_INVESTOR_EDU": "监管或交易所支持的投资者教育资料",
+    "T2_INTERNATIONAL_ORG": "IMF、OECD、WTO 等国际组织资料",
+    "T3_NEWS_OR_COMMENTARY": "新闻、媒体、研究观点或二手转述",
+    "T4_UNVERIFIED": "社交媒体、群消息、匿名内参、营销文案等未验证信息"
+  },
+  "sources": [
+    {
+      "id": "NBS_RELEASES_RSS",
+      "name": "国家统计局 - 数据发布 RSS",
+      "authority": "国家统计局",
+      "url": "https://www.stats.gov.cn/sj/zxfb/rss.xml",
+      "method": "rss",
+      "tier": "T1_OFFICIAL_DATA",
+      "region": "CN",
+      "topics": ["macro", "data", "china"],
+      "include_keywords": ["GDP", "CPI", "PPI", "PMI", "工业", "消费", "投资", "房地产", "就业", "价格", "利润", "进出口"]
+    },
+    {
+      "id": "NBS_INTERPRET_RSS",
+      "name": "国家统计局 - 数据解读 RSS",
+      "authority": "国家统计局",
+      "url": "https://www.stats.gov.cn/sj/sjjd/rss.xml",
+      "method": "rss",
+      "tier": "T1_OFFICIAL_DATA",
+      "region": "CN",
+      "topics": ["macro", "interpretation", "china"],
+      "include_keywords": ["解读", "运行", "价格", "工业", "消费", "投资", "房地产", "就业"]
+    },
+    {
+      "id": "NBS_RELEASE_SCHEDULE",
+      "name": "国家统计局 - 统计信息发布日程",
+      "authority": "国家统计局",
+      "url": "https://www.stats.gov.cn/sj/fbrc/bnxxfb/",
+      "method": "html_links",
+      "tier": "T1_OFFICIAL_DATA",
+      "region": "CN",
+      "topics": ["macro", "calendar"],
+      "include_keywords": ["发布日程", "国民经济", "采购经理指数", "CPI", "PPI", "GDP"]
+    },
+    {
+      "id": "PBC_NEWS",
+      "name": "中国人民银行 - 新闻与政策沟通",
+      "authority": "中国人民银行",
+      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/index.html",
+      "method": "html_links",
+      "tier": "T1_OFFICIAL_DATA",
+      "region": "CN",
+      "topics": ["monetary_policy", "rates", "credit", "fx"],
+      "include_keywords": ["货币政策", "利率", "存款准备金率", "社会融资", "信贷", "汇率", "金融市场", "宏观"]
+    },
+    {
+      "id": "PBC_CONSUMER_PROTECTION",
+      "name": "中国人民银行 - 金融消费者权益保护实施办法",
+      "authority": "中国人民银行",
+      "url": "https://www.pbc.gov.cn/zhengwugongkai/4081330/4406346/4406348/2025092319185427109/index.html",
+      "method": "html_links",
+      "tier": "T1_REGULATOR",
+      "region": "CN",
+      "topics": ["consumer_protection", "risk"],
+      "include_keywords": ["金融消费者", "虚假宣传", "误导", "金融知识", "风险"]
+    },
+    {
+      "id": "CSRC_INVESTOR_PROTECTION",
+      "name": "中国证监会 - 投资者保护",
+      "authority": "中国证监会",
+      "url": "https://www.csrc.gov.cn/csrc/c100210/common_list.shtml",
+      "method": "html_links",
+      "tier": "T1_REGULATOR",
+      "region": "CN",
+      "topics": ["investor_protection", "fraud", "securities"],
+      "include_keywords": ["投资者保护", "非法证券", "风险提示", "处罚", "监管", "私募", "基金", "欺诈"]
+    },
+    {
+      "id": "CHINA_INVESTOR_LEARNING",
+      "name": "中国投资者网 - 知识普及",
+      "authority": "中国投资者网",
+      "url": "https://www.investor.org.cn/learning_center/",
+      "method": "html_links",
+      "tier": "T2_INVESTOR_EDU",
+      "region": "CN",
+      "topics": ["education", "risk", "securities"],
+      "include_keywords": ["基础知识", "风险", "基金", "股票", "债券", "理性投资", "非法"]
+    },
+    {
+      "id": "SSE_EDU",
+      "name": "上海证券交易所 - 投资者教育",
+      "authority": "上海证券交易所",
+      "url": "https://edu.sse.com.cn/",
+      "method": "html_links",
+      "tier": "T2_INVESTOR_EDU",
+      "region": "CN",
+      "topics": ["education", "exchange", "stocks"],
+      "include_keywords": ["证券基础", "投资方法", "风险", "交易规则", "退市", "ETF", "债券"]
+    },
+    {
+      "id": "SZSE_INVESTOR_EDU",
+      "name": "深圳证券交易所 - 投资者教育中心",
+      "authority": "深圳证券交易所",
+      "url": "https://investor.szse.cn/investor/aboutus/eductionCentre/index.html",
+      "method": "html_links",
+      "tier": "T2_INVESTOR_EDU",
+      "region": "CN",
+      "topics": ["education", "exchange", "stocks"],
+      "include_keywords": ["投资者教育", "基础知识", "风险", "交易规则", "创业板", "基金"]
+    },
+    {
+      "id": "CNINFO_HOME",
+      "name": "巨潮资讯网 - 法定信息披露入口",
+      "authority": "巨潮资讯网",
+      "url": "https://www.cninfo.com.cn/",
+      "method": "html_links",
+      "tier": "T1_REGULATOR",
+      "region": "CN",
+      "topics": ["disclosure", "company", "announcements"],
+      "include_keywords": ["公告", "年报", "季报", "临时公告", "风险", "退市", "处罚"]
+    },
+    {
+      "id": "SAFE_PERSONAL_FX",
+      "name": "国家外汇管理局 - 个人外汇管理办法实施细则",
+      "authority": "国家外汇管理局",
+      "url": "https://www.safe.gov.cn/safe/2007/0105/22509.html",
+      "method": "html_links",
+      "tier": "T1_REGULATOR",
+      "region": "CN",
+      "topics": ["fx", "cross_border", "compliance"],
+      "include_keywords": ["个人外汇", "真实性", "年度", "购汇", "境外", "证券"]
+    },
+    {
+      "id": "WORLDBANK_GDP",
+      "name": "World Bank - GDP Growth (API)",
+      "authority": "World Bank",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=10",
+      "method": "api_json",
+      "tier": "T2_INTERNATIONAL_ORG",
+      "region": "GLOBAL",
+      "topics": ["global_macro", "growth", "gdp"],
+      "include_keywords": ["GDP", "growth"]
+    },
+    {
+      "id": "IMF_WEO",
+      "name": "IMF - World Economic Outlook",
+      "authority": "IMF",
+      "url": "https://www.imf.org/en/publications/weo",
+      "method": "html_links",
+      "tier": "T2_INTERNATIONAL_ORG",
+      "region": "GLOBAL",
+      "topics": ["global_macro", "growth", "inflation"],
+      "include_keywords": ["World Economic Outlook", "growth", "inflation", "China", "trade"]
+    },
+    {
+      "id": "UN_NEWS_GLOBAL_RSS",
+      "name": "UN News - Global issues RSS",
+      "authority": "United Nations",
+      "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+      "method": "rss",
+      "tier": "T2_INTERNATIONAL_ORG",
+      "region": "GLOBAL",
+      "topics": ["geopolitics", "international_politics", "conflict", "sanctions"],
+      "include_keywords": ["Security Council", "sanctions", "ceasefire", "conflict", "war", "Ukraine", "Middle East", "Red Sea", "China", "United States", "trade", "tariff", "energy"]
+    },
+    {
+      "id": "US_STATE_PRESS",
+      "name": "U.S. Department of State - Press releases",
+      "authority": "U.S. Department of State",
+      "url": "https://www.state.gov/press-releases/",
+      "method": "html_links",
+      "tier": "T1_OFFICIAL_DATA",
+      "region": "US",
+      "topics": ["geopolitics", "international_politics", "foreign_policy", "sanctions"],
+      "include_keywords": ["China", "Russia", "Ukraine", "Middle East", "sanctions", "tariff", "export control", "trade", "technology", "Taiwan", "security", "ceasefire", "conflict"]
+    },
+    {
+      "id": "MFA_CHINA_NEWS",
+      "name": "外交部 - 重要新闻",
+      "authority": "中华人民共和国外交部",
+      "url": "https://www.mfa.gov.cn/wjdt_674879/zyxw_674885/",
+      "method": "html_links",
+      "tier": "T1_OFFICIAL_DATA",
+      "region": "CN",
+      "topics": ["geopolitics", "international_politics", "foreign_policy", "china"],
+      "include_keywords": ["中美", "外交", "制裁", "关税", "贸易", "安全", "台湾", "俄乌", "中东", "能源", "合作", "声明", "谈判"]
+    },
+    {
+      "id": "WTO_NEWS",
+      "name": "WTO - News and events",
+      "authority": "World Trade Organization",
+      "url": "https://www.wto.org/english/news_e/news_e.htm",
+      "method": "html_links",
+      "tier": "T2_INTERNATIONAL_ORG",
+      "region": "GLOBAL",
+      "topics": ["global_macro", "trade_policy", "geopolitics"],
+      "include_keywords": ["trade", "tariff", "dispute", "China", "United States", "technology", "supply chain", "export", "import", "sanctions"]
+    }
+  ]
+}

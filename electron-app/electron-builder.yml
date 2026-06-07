@@ -1,0 +1,21 @@
+appId: com.investment.lab
+productName: Investment Lab
+directories:
+  buildResources: resources
+  output: dist
+files:
+  - out/**/*
+  - python-bridge/**/*
+win:
+  target: nsis
+  icon: resources/icon.ico
+  artifactName: ${name}-${version}-setup.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Investment Lab
+publish:
+  provider: github
+  owner: your-github-username
+  repo: investment-lab

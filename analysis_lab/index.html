@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>投资分析训练台</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">A</div>
+        <div>
+          <h1>投资分析训练台</h1>
+          <p>只读分析 · 不做交易建议</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <label class="file-box" for="fileInput">
+          <span class="file-icon" aria-hidden="true">CSV</span>
+          <span id="fileLabel">选择或拖入行情 CSV</span>
+          <input id="fileInput" type="file" accept=".csv,text/csv">
+        </label>
+        <button id="loadSample" class="secondary-button" type="button">加载示例数据</button>
+      </section>
+
+      <section class="panel compact">
+        <h2>参数</h2>
+        <label>
+          短均线
+          <input id="shortWindow" type="number" min="3" max="120" value="20">
+        </label>
+        <label>
+          长均线
+          <input id="longWindow" type="number" min="5" max="250" value="60">
+        </label>
+        <label>
+          RSI 周期
+          <input id="rsiWindow" type="number" min="5" max="60" value="14">
+        </label>
+        <button id="rerun" class="primary-button" type="button">重新计算</button>
+      </section>
+
+      <section class="panel compact">
+        <h2>CSV 字段</h2>
+        <p class="small">支持：date/open/high/low/close/volume，也支持日期、开盘、最高、最低、收盘、成交量。</p>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <h2 id="assetTitle">等待数据</h2>
+          <p id="assetMeta">上传 CSV 后开始分析</p>
+        </div>
+        <div class="status-pill" id="sourceQuality">本地文件</div>
+      </header>
+
+      <section class="metrics-grid" id="metricsGrid">
+        <article class="metric-card"><span>总收益</span><strong>-</strong></article>
+        <article class="metric-card"><span>最大回撤</span><strong>-</strong></article>
+        <article class="metric-card"><span>年化波动</span><strong>-</strong></article>
+        <article class="metric-card"><span>RSI</span><strong>-</strong></article>
+      </section>
+
+      <section class="chart-grid">
+        <article class="chart-panel large">
+          <div class="panel-head">
+            <h3>价格与均线</h3>
+            <span id="trendBadge" class="badge neutral">未计算</span>
+          </div>
+          <canvas id="priceChart" width="960" height="380" role="img" aria-label="价格与均线图表：展示收盘价、短期均线和长期均线走势"></canvas>
+        </article>
+
+        <article class="chart-panel">
+          <div class="panel-head">
+            <h3>回撤</h3>
+            <span class="badge muted">风险</span>
+          </div>
+          <canvas id="drawdownChart" width="460" height="220" role="img" aria-label="回撤图表：展示历史价格从峰值的下跌幅度"></canvas>
+        </article>
+
+        <article class="chart-panel">
+          <div class="panel-head">
+            <h3>成交量</h3>
+            <span id="volumeBadge" class="badge muted">观察</span>
+          </div>
+          <canvas id="volumeChart" width="460" height="220" role="img" aria-label="成交量图表：展示每日成交量柱状图"></canvas>
+        </article>
+      </section>
+
+      <section class="review-grid">
+        <article class="review-panel">
+          <h3>风险标签</h3>
+          <div id="riskTags" class="tag-list">
+            <span class="tag">等待数据</span>
+          </div>
+        </article>
+
+        <article class="review-panel">
+          <h3>事实拷问</h3>
+          <ol id="questions">
+            <li>这份数据来自哪里？是否为交易所、券商、数据商或你手动整理？</li>
+          </ol>
+        </article>
+
+        <article class="review-panel wide">
+          <h3>分析摘要</h3>
+          <div id="summary" class="summary-text">
+            上传数据后，这里会显示趋势、波动、回撤、成交量异常和不应过度解读的地方。
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

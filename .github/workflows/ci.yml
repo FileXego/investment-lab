@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: electron-app/package-lock.json
+
+      - name: Python tests
+        shell: pwsh
+        run: |
+          python .\tests\test_core.py
+          python -m py_compile .\automation\collect_events.py .\automation\investment_intel.py .\electron-app\python-bridge\predict.py
+
+      - name: Electron build
+        shell: pwsh
+        working-directory: electron-app
+        run: |
+          npm ci
+          npm run build

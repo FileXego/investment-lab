@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "start_date": "2024-01-01",
+  "request_timeout_seconds": 20,
+  "user_agent": "InvestmentLearningMarketDataBot/0.1 (local education; no trading)",
+  "assets": [
+    {
+      "id": "gold_futures_gc",
+      "name": "COMEX 黄金期货",
+      "provider": "yahoo_chart",
+      "symbol": "GC=F",
+      "asset_class": "gold",
+      "currency": "USD",
+      "training_reason": "黄金是典型避险资产，也受实际利率、美元和地缘风险影响。"
+    },
+    {
+      "id": "gold_etf_gld",
+      "name": "SPDR Gold Shares",
+      "provider": "yahoo_chart",
+      "symbol": "GLD",
+      "asset_class": "gold_etf",
+      "currency": "USD",
+      "training_reason": "黄金 ETF 便于观察金融市场中黄金资产的价格表现。"
+    },
+    {
+      "id": "sp500_spy",
+      "name": "SPDR S&P 500 ETF",
+      "provider": "yahoo_chart",
+      "symbol": "SPY",
+      "asset_class": "us_index_etf",
+      "currency": "USD",
+      "training_reason": "美股大盘基准，用来和个股表现做对照。"
+    },
+    {
+      "id": "nasdaq_qqq",
+      "name": "Invesco QQQ Trust",
+      "provider": "yahoo_chart",
+      "symbol": "QQQ",
+      "asset_class": "us_tech_index_etf",
+      "currency": "USD",
+      "training_reason": "纳斯达克科技股代表性 ETF，适合训练行业 beta 和科技股波动。"
+    },
+    {
+      "id": "us_aapl",
+      "name": "Apple",
+      "provider": "yahoo_chart",
+      "symbol": "AAPL",
+      "asset_class": "us_tech_stock",
+      "currency": "USD",
+      "training_reason": "大型科技龙头，适合观察个股与指数的差异。"
+    },
+    {
+      "id": "us_msft",
+      "name": "Microsoft",
+      "provider": "yahoo_chart",
+      "symbol": "MSFT",
+      "asset_class": "us_tech_stock",
+      "currency": "USD",
+      "training_reason": "大型科技龙头，适合观察软件、云和 AI 主题的市场表现。"
+    },
+    {
+      "id": "us_nvda",
+      "name": "NVIDIA",
+      "provider": "yahoo_chart",
+      "symbol": "NVDA",
+      "asset_class": "us_ai_chip_stock",
+      "currency": "USD",
+      "training_reason": "AI 芯片代表股，波动较高，适合训练高估值和动量风险。"
+    },
+    {
+      "id": "hk_tencent",
+      "name": "腾讯控股",
+      "provider": "yahoo_chart",
+      "symbol": "0700.HK",
+      "asset_class": "hk_tech_stock",
+      "currency": "HKD",
+      "training_reason": "港股互联网龙头，适合观察中国科技与港股流动性。"
+    },
+    {
+      "id": "hk_alibaba",
+      "name": "阿里巴巴-W",
+      "provider": "yahoo_chart",
+      "symbol": "9988.HK",
+      "asset_class": "hk_tech_stock",
+      "currency": "HKD",
+      "training_reason": "港股互联网与消费科技代表，适合观察中概/港股联动。"
+    },
+    {
+      "id": "cn_smic",
+      "name": "中芯国际",
+      "provider": "eastmoney_kline",
+      "symbol": "688981",
+      "fallback_provider": "yahoo_chart",
+      "fallback_symbol": "688981.SS",
+      "secid": "1.688981",
+      "asset_class": "cn_semiconductor_stock",
+      "currency": "CNY",
+      "training_reason": "A 股半导体制造代表，适合训练政策、周期和估值敏感性。"
+    },
+    {
+      "id": "cn_catl",
+      "name": "宁德时代",
+      "provider": "eastmoney_kline",
+      "symbol": "300750",
+      "fallback_provider": "yahoo_chart",
+      "fallback_symbol": "300750.SZ",
+      "secid": "0.300750",
+      "asset_class": "cn_new_energy_stock",
+      "currency": "CNY",
+      "training_reason": "新能源产业链代表，适合观察行业景气、价格战和高估值波动。"
+    },
+    {
+      "id": "cn_byd",
+      "name": "比亚迪",
+      "provider": "eastmoney_kline",
+      "symbol": "002594",
+      "fallback_provider": "yahoo_chart",
+      "fallback_symbol": "002594.SZ",
+      "secid": "0.002594",
+      "asset_class": "cn_ev_stock",
+      "currency": "CNY",
+      "training_reason": "新能源汽车代表，适合观察消费、出口、竞争和政策影响。"
+    },
+    {
+      "id": "cn_zte",
+      "name": "中兴通讯",
+      "provider": "eastmoney_kline",
+      "symbol": "000063",
+      "fallback_provider": "yahoo_chart",
+      "fallback_symbol": "000063.SZ",
+      "secid": "0.000063",
+      "asset_class": "cn_tech_stock",
+      "currency": "CNY",
+      "training_reason": "通信设备代表，适合观察科技、出口管制和周期波动。"
+    }
+  ]
+}
